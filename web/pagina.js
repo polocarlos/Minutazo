@@ -1,11 +1,12 @@
 // La página: enseña los filtros y el resultado. Las reglas del sorteo están en sorteo.js.
 
-import { enlaceJustWatch, opciones, prepararFiltros, sortear } from './sorteo.js';
+import { DIFICULTADES, enlaceJustWatch, opciones, prepararFiltros, sortear } from './sorteo.js';
 
 const elemento = (id) => document.getElementById(id);
 const formulario = elemento('filtros');
 const desde = elemento('desde');
 const hasta = elemento('hasta');
+const aleatoria = elemento('aleatoria');
 const plataformas = elemento('plataformas');
 const aviso = elemento('aviso');
 const resultado = elemento('resultado');
@@ -47,6 +48,7 @@ function pintarFiltros(disponibles, filtros) {
   for (const casilla of formulario.elements.dificultad) {
     casilla.checked = filtros.dificultades.includes(casilla.value);
   }
+  ajustarDificultad();
 
   for (const plataforma of disponibles.plataformas) {
     const casilla = document.createElement('input');
@@ -63,13 +65,21 @@ function pintarFiltros(disponibles, filtros) {
   }
 }
 
+/** «Aleatoria» equivale a no elegir ninguna de las otras tres, o a elegirlas todas. */
+function ajustarDificultad() {
+  const casillas = [...formulario.elements.dificultad];
+  const marcadas = casillas.filter((casilla) => casilla.checked).length;
+  aleatoria.checked = marcadas === 0 || marcadas === casillas.length;
+  if (aleatoria.checked) for (const casilla of casillas) casilla.checked = false;
+}
+
 function leerFiltros() {
   const datos = new FormData(formulario);
   return {
     desde: Number(desde.value),
     hasta: Number(hasta.value),
     tipo: datos.get('tipo'),
-    dificultades: datos.getAll('dificultad'),
+    dificultades: aleatoria.checked ? DIFICULTADES : datos.getAll('dificultad'),
     plataformas: datos.getAll('plataforma'),
   };
 }
@@ -80,6 +90,10 @@ formulario.addEventListener('change', (evento) => {
     if (evento.target === desde) hasta.value = desde.value;
     else desde.value = hasta.value;
   }
+  if (evento.target === aleatoria) {
+    for (const casilla of formulario.elements.dificultad) casilla.checked = false;
+  }
+  ajustarDificultad();
   aviso.textContent = '';
   guardar('filtros', leerFiltros());
 });

@@ -79,8 +79,7 @@ legend {
 }
 
 .anios,
-.tipos,
-.dificultades {
+.tipos {
   display: flex;
   gap: 8px;
 }
@@ -103,11 +102,11 @@ select {
   font-weight: 700;
 }
 
-.tipos .opcion,
-.dificultades .opcion {
+.tipos .opcion {
   flex: 1;
 }
 
+.dificultades,
 .plataformas {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -345,7 +344,7 @@ select {
 }
 
 /* Móviles bajos, con la barra del navegador a la vista. */
-@media (max-height: 700px) {
+@media (max-height: 760px) {
   main {
     gap: 8px;
     padding-top: max(8px, env(safe-area-inset-top));
@@ -356,31 +355,38 @@ select {
   }
 
   form {
-    gap: 10px;
+    gap: 12px;
+  }
+
+  .dificultades,
+  .plataformas {
+    gap: 6px;
   }
 
   legend {
     margin-bottom: 4px;
   }
 
-  /* Estos filtros se entienden sin rótulo: se oculta, pero los lectores de pantalla lo leen. */
+  select,
+  .opcion span {
+    height: 42px;
+    min-height: 42px;
+  }
+
+  .principal,
+  .secundario {
+    min-height: 58px;
+  }
+}
+
+/* En los más bajos se ocultan los rótulos prescindibles, pero los lectores de pantalla los leen. */
+@media (max-height: 660px) {
   .evidente legend {
     position: absolute;
     width: 1px;
     height: 1px;
     overflow: hidden;
     clip-path: inset(50%);
-  }
-
-  select,
-  .opcion span {
-    height: 44px;
-    min-height: 44px;
-  }
-
-  .principal,
-  .secundario {
-    min-height: 58px;
   }
 }
 
