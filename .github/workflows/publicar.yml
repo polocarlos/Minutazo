@@ -37,6 +37,10 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+      # Los móviles guardan los ficheros unos minutos. Con la versión en su dirección, una página
+      # nueva nunca se mezcla con estilos o código antiguos.
+      - name: Poner la versión en las direcciones de los ficheros
+        run: sed -Ei "s/\.(css|js|json)(['\"])/.\1?v=${GITHUB_SHA::7}\2/" web/index.html web/pagina.js
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
