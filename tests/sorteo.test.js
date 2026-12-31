@@ -10,17 +10,18 @@ import {
   sortear,
 } from '../web/sorteo.js';
 
-const peli = (titulo, anio, plataforma) => ({
-  tipo: 'peli', titulo, tituloOriginal: titulo, anio, plataforma, duracion: 100,
+const peli = (titulo, anio, plataforma, dificultad = 'facil') => ({
+  tipo: 'peli', titulo, tituloOriginal: titulo, anio, plataforma, dificultad, duracion: 100,
 });
 const serie = (titulo, anio, plataforma, episodios) => ({
-  tipo: 'serie', titulo, tituloOriginal: titulo, anio, plataforma, duracion: 50, episodios,
+  tipo: 'serie', titulo, tituloOriginal: titulo, anio, plataforma, dificultad: 'media', duracion: 50,
+  episodios,
 });
 
 const lista = [
   peli('A', 2000, 'Netflix'),
   peli('B', 2010, 'Disney+'),
-  peli('C', 2022, 'Netflix'),
+  peli('C', 2022, 'Netflix', 'dificil'),
   serie('D', 2010, 'Netflix', [2, 3]),
   serie('E', 2015, 'HBO Max', [1]),
 ];
@@ -58,16 +59,30 @@ test('filtra por peli o serie', () => {
   assert.equal(titulos(filtrar(lista, { ...todo, tipo: 'serie' })), 'DE');
 });
 
+test('filtra por dificultad', () => {
+  assert.equal(titulos(filtrar(lista, { ...todo, dificultades: ['facil'] })), 'AB');
+  assert.equal(titulos(filtrar(lista, { ...todo, dificultades: ['media', 'dificil'] })), 'CDE');
+  assert.equal(titulos(filtrar(lista, { ...todo, dificultades: [] })), '');
+});
+
 test('filtra por plataformas', () => {
   assert.equal(titulos(filtrar(lista, { ...todo, plataformas: ['Disney+', 'HBO Max'] })), 'BE');
   assert.equal(titulos(filtrar(lista, { ...todo, plataformas: [] })), '');
 });
 
 test('recupera los filtros guardados y corrige los que no valen', () => {
-  const guardados = { desde: 2010, hasta: 1980, tipo: 'corto', plataformas: ['Netflix', 'Otra'] };
+  const guardados = {
+    desde: 2010, hasta: 1980, tipo: 'corto', dificultades: ['dificil', 'imposible'],
+    plataformas: ['Netflix', 'Otra'],
+  };
   assert.deepEqual(prepararFiltros(guardados, opciones(lista)), {
-    desde: 2010, hasta: 2022, tipo: 'ambas', plataformas: ['Netflix'],
+    desde: 2010, hasta: 2022, tipo: 'ambas', dificultades: ['dificil'], plataformas: ['Netflix'],
   });
+});
+
+test('los filtros guardados antes de que hubiera dificultad la tienen toda marcada', () => {
+  const { dificultades } = prepararFiltros({ tipo: 'peli' }, opciones(lista));
+  assert.deepEqual(dificultades, ['facil', 'media', 'dificil']);
 });
 
 test('si ningún título cumple los filtros, no sale nada', () => {

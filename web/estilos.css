@@ -79,7 +79,8 @@ legend {
 }
 
 .anios,
-.tipos {
+.tipos,
+.dificultades {
   display: flex;
   gap: 8px;
 }
@@ -102,7 +103,8 @@ select {
   font-weight: 700;
 }
 
-.tipos .opcion {
+.tipos .opcion,
+.dificultades .opcion {
   flex: 1;
 }
 
@@ -343,7 +345,7 @@ select {
 }
 
 /* Móviles bajos, con la barra del navegador a la vista. */
-@media (max-height: 620px) {
+@media (max-height: 700px) {
   main {
     gap: 8px;
     padding-top: max(8px, env(safe-area-inset-top));
@@ -359,6 +361,15 @@ select {
 
   legend {
     margin-bottom: 4px;
+  }
+
+  /* Estos filtros se entienden sin rótulo: se oculta, pero los lectores de pantalla lo leen. */
+  .evidente legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 
   select,

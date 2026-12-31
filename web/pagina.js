@@ -44,6 +44,9 @@ function pintarFiltros(disponibles, filtros) {
   desde.value = filtros.desde;
   hasta.value = filtros.hasta;
   formulario.elements.tipo.value = filtros.tipo;
+  for (const casilla of formulario.elements.dificultad) {
+    casilla.checked = filtros.dificultades.includes(casilla.value);
+  }
 
   for (const plataforma of disponibles.plataformas) {
     const casilla = document.createElement('input');
@@ -66,6 +69,7 @@ function leerFiltros() {
     desde: Number(desde.value),
     hasta: Number(hasta.value),
     tipo: datos.get('tipo'),
+    dificultades: datos.getAll('dificultad'),
     plataformas: datos.getAll('plataforma'),
   };
 }
@@ -85,7 +89,7 @@ formulario.addEventListener('change', (evento) => {
 function nuevoSorteo() {
   const sorteo = sortear(lista, leerFiltros(), salidos);
   if (!sorteo) {
-    aviso.textContent = 'Ningún título cumple estos filtros. Amplía los años o marca más plataformas.';
+    aviso.textContent = 'Ningún título cumple estos filtros. Amplía los años o marca más opciones.';
     return;
   }
 

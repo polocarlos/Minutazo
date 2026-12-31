@@ -1,6 +1,7 @@
 // La lógica del juego, sin nada de la página: recibe la lista de títulos y devuelve datos.
 
 export const TIPOS = ['ambas', 'peli', 'serie'];
+export const DIFICULTADES = ['facil', 'media', 'dificil'];
 
 /** Lo que distingue a un título de los demás: puede haber dos con el mismo nombre y distinto año. */
 export function clave(titulo) {
@@ -26,23 +27,27 @@ export function opciones(lista) {
 export function prepararFiltros(guardados, { primerAnio, ultimoAnio, plataformas }) {
   const anioValido = (anio, inicial) =>
     Number.isInteger(anio) && anio >= primerAnio && anio <= ultimoAnio ? anio : inicial;
+  const marcadas = (guardadas, disponibles) =>
+    Array.isArray(guardadas)
+      ? disponibles.filter((opcion) => guardadas.includes(opcion))
+      : [...disponibles];
 
   return {
     desde: anioValido(guardados?.desde, primerAnio),
     hasta: anioValido(guardados?.hasta, ultimoAnio),
     tipo: TIPOS.includes(guardados?.tipo) ? guardados.tipo : 'ambas',
-    plataformas: Array.isArray(guardados?.plataformas)
-      ? plataformas.filter((plataforma) => guardados.plataformas.includes(plataforma))
-      : [...plataformas],
+    dificultades: marcadas(guardados?.dificultades, DIFICULTADES),
+    plataformas: marcadas(guardados?.plataformas, plataformas),
   };
 }
 
-export function filtrar(lista, { desde, hasta, tipo, plataformas }) {
+export function filtrar(lista, { desde, hasta, tipo, dificultades, plataformas }) {
   return lista.filter(
     (titulo) =>
       titulo.anio >= desde &&
       titulo.anio <= hasta &&
       (tipo === 'ambas' || titulo.tipo === tipo) &&
+      dificultades.includes(titulo.dificultad) &&
       plataformas.includes(titulo.plataforma),
   );
 }

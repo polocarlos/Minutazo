@@ -15,7 +15,7 @@
       <h1>Minutazo</h1>
 
       <form id="filtros">
-        <fieldset>
+        <fieldset class="evidente">
           <legend>Años</legend>
           <div class="anios">
             <label>de <select id="desde"></select></label>
@@ -23,12 +23,21 @@
           </div>
         </fieldset>
 
-        <fieldset>
+        <fieldset class="evidente">
           <legend>Qué puede salir</legend>
           <div class="tipos">
             <label class="opcion"><input type="radio" name="tipo" value="peli"><span>Pelis</span></label>
             <label class="opcion"><input type="radio" name="tipo" value="serie"><span>Series</span></label>
             <label class="opcion"><input type="radio" name="tipo" value="ambas"><span>Ambas</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Dificultad</legend>
+          <div class="dificultades">
+            <label class="opcion"><input type="checkbox" name="dificultad" value="facil"><span>Fácil</span></label>
+            <label class="opcion"><input type="checkbox" name="dificultad" value="media"><span>Media</span></label>
+            <label class="opcion"><input type="checkbox" name="dificultad" value="dificil"><span>Difícil</span></label>
           </div>
         </fieldset>
 

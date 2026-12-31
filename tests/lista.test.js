@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { clave } from '../web/sorteo.js';
+import { clave, DIFICULTADES } from '../web/sorteo.js';
 
 const lista = JSON.parse(readFileSync(new URL('../web/lista.json', import.meta.url), 'utf8'));
 const PLATAFORMAS = [
@@ -24,6 +24,7 @@ test('todos los títulos tienen todos sus datos', () => {
     assert.ok(esTexto(titulo.titulo) && esTexto(titulo.tituloOriginal), nombre);
     assert.ok(titulo.anio >= 2000 && titulo.anio <= 2022, nombre);
     assert.ok(PLATAFORMAS.includes(titulo.plataforma), nombre);
+    assert.ok(DIFICULTADES.includes(titulo.dificultad), nombre);
     assert.ok(esEnteroPositivo(titulo.duracion), nombre);
     if (titulo.tipo === 'serie') {
       assert.ok(titulo.episodios.length > 0 && titulo.episodios.every(esEnteroPositivo), nombre);
