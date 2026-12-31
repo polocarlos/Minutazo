@@ -1,0 +1,380 @@
+:root {
+  --rosa: #ff92b4;
+  --amarillo: #ffd61f;
+  --amarillo-oscuro: #f5b800;
+  --ciruela: #2e0a24;
+  --blanco: #fff;
+  --borde: 3px solid var(--ciruela);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  background: var(--rosa);
+  color: var(--ciruela);
+  font: 500 1.0625rem/1.3 "Avenir Next", "Segoe UI", Roboto, system-ui, sans-serif;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 440px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: max(12px, env(safe-area-inset-top)) 16px 0;
+}
+
+h1 {
+  font-size: 2.5rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+button,
+select {
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 4px solid var(--ciruela);
+  outline-offset: 3px;
+}
+
+/* Filtros */
+
+form {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 16px;
+}
+
+fieldset {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  margin-bottom: 6px;
+  padding: 0;
+  font-weight: 800;
+}
+
+.anios,
+.tipos {
+  display: flex;
+  gap: 8px;
+}
+
+.anios label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+}
+
+select {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  padding: 0 10px;
+  border: var(--borde);
+  border-radius: 12px;
+  background: var(--blanco);
+  font-weight: 700;
+}
+
+.tipos .opcion {
+  flex: 1;
+}
+
+.plataformas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* La casilla sigue ahí para el teclado y los lectores de pantalla, pero se ve la pastilla. */
+.opcion {
+  position: relative;
+}
+
+.opcion input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.opcion span {
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+  padding: 0 13px;
+  border: var(--borde);
+  border-radius: 23px;
+  font-weight: 700;
+}
+
+.opcion input:checked + span {
+  background: var(--ciruela);
+  color: var(--blanco);
+}
+
+.opcion input:focus-visible + span {
+  outline: 4px solid var(--ciruela);
+  outline-offset: 3px;
+}
+
+/* Siempre a la vista, aunque la pantalla sea muy baja y los filtros no quepan. */
+.pie {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  margin-top: auto;
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
+  background: var(--rosa);
+}
+
+.aviso {
+  font-weight: 700;
+}
+
+.aviso:not(:empty) {
+  padding: 8px 0;
+}
+
+.principal,
+.secundario {
+  min-height: 64px;
+  border: var(--borde);
+  border-radius: 18px;
+  font-size: 1.5rem;
+  font-weight: 900;
+}
+
+.principal {
+  background: var(--amarillo);
+}
+
+.secundario {
+  padding: 0 18px;
+  background: transparent;
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.principal:active,
+.secundario:active {
+  transform: scale(0.98);
+}
+
+.principal:disabled {
+  opacity: 0.5;
+}
+
+/* Resultado */
+
+#resultado {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pantalla {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 330px;
+  max-height: 660px;
+  overflow: hidden;
+  border: var(--borde);
+  border-radius: 18px;
+  background: var(--blanco);
+}
+
+.pantalla:has(.tapa:focus-visible) {
+  outline: 4px solid var(--ciruela);
+  outline-offset: 3px;
+}
+
+.acciones {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
+}
+
+.acciones .principal {
+  flex: 1;
+}
+
+/* La tapa imita la cuenta atrás que llevaban las bobinas de cine. */
+@property --barrido {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.tapa {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  background:
+    linear-gradient(var(--ciruela), var(--ciruela)) center / 100% 3px no-repeat,
+    linear-gradient(var(--ciruela), var(--ciruela)) center / 3px 100% no-repeat,
+    conic-gradient(var(--amarillo-oscuro) 65deg, var(--amarillo) 0);
+  outline: 0;
+}
+
+.disco {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: min(250px, 78%);
+  aspect-ratio: 1;
+  border: var(--borde);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 9px var(--amarillo), inset 0 0 0 12px var(--ciruela);
+  background: var(--amarillo);
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.disco strong {
+  font-size: 6rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+}
+
+.pista {
+  position: absolute;
+  bottom: 14px;
+  padding: 4px 14px;
+  border-radius: 14px;
+  background: var(--ciruela);
+  color: var(--blanco);
+  font-weight: 700;
+}
+
+.tapa.abierta {
+  mask-image: conic-gradient(transparent var(--barrido), #000 0);
+  animation: destapar 0.6s ease-in forwards;
+  pointer-events: none;
+}
+
+@keyframes destapar {
+  to {
+    --barrido: 360deg;
+  }
+}
+
+.ficha {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 18px;
+  overflow-y: auto;
+}
+
+.ficha h2 {
+  font-size: clamp(1.875rem, 5.2vh, 2.75rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  overflow-wrap: break-word;
+  outline: 0;
+}
+
+.ficha .episodio {
+  align-self: flex-start;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--amarillo);
+  font-size: 1.1875rem;
+  font-weight: 800;
+}
+
+.ficha .donde {
+  font-size: 1.1875rem;
+  font-weight: 800;
+}
+
+.ficha a {
+  margin-top: auto;
+  padding: 12px 0;
+  color: inherit;
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+
+/* Móviles bajos, con la barra del navegador a la vista. */
+@media (max-height: 620px) {
+  main {
+    gap: 8px;
+    padding-top: max(8px, env(safe-area-inset-top));
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  form {
+    gap: 10px;
+  }
+
+  legend {
+    margin-bottom: 4px;
+  }
+
+  select,
+  .opcion span {
+    height: 44px;
+    min-height: 44px;
+  }
+
+  .principal,
+  .secundario {
+    min-height: 58px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tapa.abierta {
+    animation-duration: 1ms;
+  }
+}
